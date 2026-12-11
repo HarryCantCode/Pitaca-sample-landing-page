@@ -1,0 +1,5 @@
+@layer reset, base, theme, components, utilities;
+
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/clay.css";
