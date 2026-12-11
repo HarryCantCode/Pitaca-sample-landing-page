@@ -45,7 +45,7 @@ export function SecuritySection() {
 
         <CharacterStage
           interaction="interact"
-          className="mt-52 sm:mt-60"
+          className="mt-20 sm:mt-24"
           contactShadows={[
             {
               className: '-top-2 right-[21%] hidden h-4 w-40 md:block',

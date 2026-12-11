@@ -79,12 +79,17 @@ export function FeaturesBentoSection() {
           </p>
         </div>
 
-        <div className="mt-16 grid gap-6 sm:mt-20 md:grid-cols-12">
+        <div className="mt-20 grid gap-6 sm:mt-24 md:grid-cols-12">
           {FEATURES.map((feature, index) => {
             const Icon = feature.icon;
             const isVaults = feature.id === 'vaults';
             const cardElement = (
-              <ClayCard interactive={!isVaults} className="flex h-full flex-col justify-between p-7 sm:p-8">
+              <ClayCard
+                interactive={!isVaults}
+                className={`flex h-full flex-col justify-between p-7 sm:p-8 ${
+                  isVaults ? 'md:pt-12 lg:pt-14' : ''
+                }`}
+              >
                 <div>
                   <div className="flex items-start justify-between gap-4">
                     <div
@@ -249,7 +254,7 @@ export function FeaturesBentoSection() {
                   delay: prefersReduced ? 0 : index * 0.08,
                 }}
               >
-                {feature.id === 'vaults' ? (
+                {isVaults ? (
                   <CharacterStage
                     interaction="lean"
                     className="h-full"
@@ -268,14 +273,14 @@ export function FeaturesBentoSection() {
                         zIndex="back"
                         initialY={20}
                         delay={0.15}
-                        className="-top-[192px] right-5 hidden w-60 md:block lg:-top-[212px] lg:right-6 lg:w-[16.5rem]"
+                        className="-top-[178px] right-5 hidden w-60 md:block lg:-top-[198px] lg:right-6 lg:w-[16.5rem]"
                       >
                         <div
                           className="absolute -inset-4 rounded-full opacity-75 blur-2xl"
                           style={{ background: 'radial-gradient(circle, #CCFBF1 0%, #FDE6C4 55%, transparent 75%)' }}
                         />
                         <img
-                          src="/assets/pitaca-clay-phone-peek.png"
+                          src="/assets/pitaca-clay-phone-peek.png?v=5"
                           alt=""
                           className="relative h-auto w-full select-none"
                           style={{ filter: 'drop-shadow(0 12px 16px rgba(120, 95, 70, 0.18))' }}
@@ -288,10 +293,10 @@ export function FeaturesBentoSection() {
                         zIndex="front"
                         initialY={20}
                         delay={0.15}
-                        className="-top-[192px] right-5 hidden w-60 md:block lg:-top-[212px] lg:right-6 lg:w-[16.5rem]"
+                        className="-top-[178px] right-5 hidden w-60 md:block lg:-top-[198px] lg:right-6 lg:w-[16.5rem]"
                       >
                         <img
-                          src="/assets/pitaca-clay-phone-arms.png"
+                          src="/assets/pitaca-clay-phone-arms.png?v=5"
                           alt=""
                           className="relative h-auto w-full select-none"
                           loading="lazy"

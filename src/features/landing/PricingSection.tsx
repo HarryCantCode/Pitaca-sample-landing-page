@@ -73,7 +73,7 @@ export function PricingSection({ onOpenDialog }: PricingSectionProps) {
       style={{ backgroundColor: 'var(--bg-canvas-alt)' }}
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="relative z-0 mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold uppercase tracking-wider text-[var(--accent-primary)]">
             Transparent Pricing
           </p>
@@ -121,18 +121,22 @@ export function PricingSection({ onOpenDialog }: PricingSectionProps) {
 
         <CharacterStage
           interaction="peek"
-          className="mt-48 sm:mt-56"
+          className="relative z-10 mt-40 sm:mt-48"
           contactShadows={[
             {
-              className: '-top-2 left-1/2 h-4 w-56 -translate-x-1/2',
-              color: 'rgba(120, 95, 70, 0.20)',
+              className: 'top-1 left-[calc(50%-82px)] h-4 w-20 -translate-x-1/2',
+              color: 'rgba(120, 95, 70, 0.22)',
+            },
+            {
+              className: 'top-1 left-[calc(50%+82px)] h-4 w-20 -translate-x-1/2',
+              color: 'rgba(120, 95, 70, 0.22)',
             },
           ]}
           backLayer={
             <CharacterMotionLayer
               zIndex="back"
               initialY={28}
-              className="-top-44 left-1/2 w-64 -translate-x-1/2 sm:-top-52 sm:w-72 lg:w-80"
+              className="-top-44 left-1/2 w-60 -translate-x-1/2 sm:-top-52 sm:w-68 lg:-top-56 lg:w-72"
             >
               <div
                 className="absolute -inset-6 rounded-full opacity-80 blur-2xl"
@@ -147,6 +151,20 @@ export function PricingSection({ onOpenDialog }: PricingSectionProps) {
               />
             </CharacterMotionLayer>
           }
+          frontLayer={
+            <CharacterMotionLayer
+              zIndex="front"
+              initialY={28}
+              className="-top-44 left-1/2 w-60 -translate-x-1/2 sm:-top-52 sm:w-68 lg:-top-56 lg:w-72"
+            >
+              <img
+                src="/assets/pitaca-clay-pointing-hands.png?v=2"
+                alt=""
+                className="relative h-auto w-full select-none"
+                loading="lazy"
+              />
+            </CharacterMotionLayer>
+          }
         >
           <div className="grid gap-6 lg:grid-cols-3">
             {PLANS.map((plan) => {
@@ -157,7 +175,7 @@ export function PricingSection({ onOpenDialog }: PricingSectionProps) {
                 elevated={plan.elevated}
                 interactive
                 className={`flex flex-col justify-between p-7 sm:p-8 ${
-                  plan.elevated ? 'ring-2 ring-[var(--accent-primary)]/20' : ''
+                  plan.elevated ? 'pt-14 sm:pt-16 ring-2 ring-[var(--accent-primary)]/20' : ''
                 }`}
               >
                 <div>
