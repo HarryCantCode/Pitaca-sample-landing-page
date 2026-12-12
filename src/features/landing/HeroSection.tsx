@@ -31,6 +31,10 @@ function ClayCardGripFingers() {
   );
 }
 
+/**
+ * Split Hero section with kinetic headline, primary CTAs (`onOpenDialog`),
+ * and an interactive clay wallet demo whose card hover syncs with the peeking character.
+ */
 export function HeroSection({ onOpenDialog }: HeroSectionProps) {
   const prefersReduced = useReducedMotion();
   const [balance, setBalance] = useState(12480.5);
@@ -70,15 +74,15 @@ export function HeroSection({ onOpenDialog }: HeroSectionProps) {
             className="mt-6 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-[3.5rem]"
             style={{ color: 'var(--text-primary)' }}
           >
-            <KineticText text="Warm, effortless banking at your speed." />
+            <KineticText text="Save More. Spend Smarter. Bank Without Limits." />
           </h1>
 
           <p
             className="mt-5 max-w-xl text-base leading-relaxed sm:text-lg"
             style={{ color: 'var(--text-secondary)' }}
           >
-            Meet <strong>Pitaca</strong> — the tactile digital wallet built for instant transfers,
-            automated savings vaults, and disposable virtual cards without the cold bank clutter.
+            Meet <strong>Pitaca</strong> the modern digital wallet that helps you keep more of your money through lower fees,
+            cashback rewards, multi-currency wallets, and smart savings tools built for everyday life and global spending.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -117,9 +121,9 @@ export function HeroSection({ onOpenDialog }: HeroSectionProps) {
                 prefersReduced
                   ? undefined
                   : {
-                      y: isCardHovered ? -6 : 0,
-                      rotate: isCardHovered ? -1 : 0,
-                    }
+                    y: isCardHovered ? -6 : 0,
+                    rotate: isCardHovered ? -1 : 0,
+                  }
               }
               transition={{ type: 'spring', stiffness: 260, damping: 20 }}
               className="relative z-10 -mb-8 mx-7 sm:mx-8"

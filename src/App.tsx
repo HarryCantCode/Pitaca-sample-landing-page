@@ -13,9 +13,14 @@ import { Footer } from './features/landing/Footer';
 import { OnboardingDialog, type DialogMode } from './features/landing/OnboardingDialog';
 import { ScrollClayParallax } from './features/landing/ScrollClayParallax';
 
+/**
+ * Root landing page layout: composes all Pitaca sections and shares
+ * `dialogMode` state so any CTA button can open `OnboardingDialog`.
+ */
 export function App() {
   const [dialogMode, setDialogMode] = useState<DialogMode>(null);
 
+  // Enable inertial smooth scrolling only when the user has not requested reduced motion.
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;

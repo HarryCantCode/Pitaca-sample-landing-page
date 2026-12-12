@@ -56,6 +56,10 @@ const FEATURES = [
   },
 ];
 
+/**
+ * Core Capabilities Bento grid: showcases P2P transfers, Smart Savings Vaults,
+ * multi-currency wallets, and disposable virtual cards.
+ */
 export function FeaturesBentoSection() {
   const prefersReduced = useReducedMotion();
 
@@ -72,23 +76,24 @@ export function FeaturesBentoSection() {
             Core Capabilities
           </p>
           <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl" style={{ color: 'var(--text-primary)' }}>
-            Everything your wallet should do, minus the friction.
+            Everything your money needs, all in one place.
           </h2>
           <p className="mt-3 text-base sm:text-lg" style={{ color: 'var(--text-secondary)' }}>
-            Designed with tactile clarity so checking balances, saving for trips, and paying abroad feel effortless.
+            Spend, save, send, and grow your money with <strong>lower fees</strong>, <strong> cashback rewards</strong>, <strong>multi-currency wallets</strong>,
+            and <strong>smart savings</strong> tools designed for everyday life.
           </p>
         </div>
 
         <div className="mt-20 grid gap-6 sm:mt-24 md:grid-cols-12">
           {FEATURES.map((feature, index) => {
             const Icon = feature.icon;
+            // Disable inner ClayCard hover on Vaults so the outer wrapper lifts card, shadows, and character together.
             const isVaults = feature.id === 'vaults';
             const cardElement = (
               <ClayCard
                 interactive={!isVaults}
-                className={`flex h-full flex-col justify-between p-7 sm:p-8 ${
-                  isVaults ? 'md:pt-12 lg:pt-14' : ''
-                }`}
+                className={`flex h-full flex-col justify-between p-7 sm:p-8 ${isVaults ? 'md:pt-12 lg:pt-14' : ''
+                  }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">

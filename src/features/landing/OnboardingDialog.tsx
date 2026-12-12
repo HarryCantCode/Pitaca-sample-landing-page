@@ -10,6 +10,10 @@ type OnboardingDialogProps = {
   onClose: () => void;
 };
 
+/**
+ * Native top-layer modal (`<dialog>.showModal()`) shared by all signup/signin CTAs.
+ * Uses `closedby="any"` for native light-dismiss and Escape key closing.
+ */
 export function OnboardingDialog({ mode, onClose }: OnboardingDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
