@@ -84,7 +84,7 @@ export function FeaturesBentoSection() {
           </p>
         </div>
 
-        <div className="mt-20 grid gap-6 sm:mt-24 md:grid-cols-12">
+        <div className="mt-12 grid gap-6 md:mt-24 md:grid-cols-12">
           {FEATURES.map((feature, index) => {
             const Icon = feature.icon;
             // Disable inner ClayCard hover on Vaults so the outer wrapper lifts card, shadows, and character together.
@@ -92,7 +92,7 @@ export function FeaturesBentoSection() {
             const cardElement = (
               <ClayCard
                 interactive={!isVaults}
-                className={`flex h-full flex-col justify-between p-7 sm:p-8 ${isVaults ? 'md:pt-12 lg:pt-14' : ''
+                className={`flex h-full flex-col justify-between p-5 sm:p-8 ${isVaults ? 'md:pt-12 lg:pt-14' : ''
                   }`}
               >
                 <div>
@@ -127,47 +127,104 @@ export function FeaturesBentoSection() {
                 </div>
 
                 {feature.id === 'p2p' && (
-                  <div className="clay-inset mt-6 flex flex-wrap items-center justify-between gap-3 p-3.5">
+                  /* 3-column grid keeps Maya -> Coin Trajectory -> Jordan aligned on one row across mobile and desktop */
+                  <div className="clay-inset mt-6 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 p-3 sm:gap-4 sm:p-4">
                     <motion.div
                       initial={prefersReduced ? false : { x: -14, opacity: 0 }}
                       whileInView={{ x: 0, opacity: 1 }}
                       viewport={{ once: true, amount: 0.4 }}
                       transition={{ type: 'spring', stiffness: 280, damping: 22, delay: 0.15 }}
+                      className="min-w-0"
                     >
                       <ClayPersonBadge
                         name="Maya"
                         bgStart="#FDE6C4"
                         bgEnd="#E87E64"
                         shirtColor="#0F766E"
-                        className="!py-1.5 !pl-1.5 !pr-3"
+                        className="!gap-1.5 !py-1 !pl-1 !pr-2.5 sm:!gap-2.5 sm:!py-1.5 sm:!pl-1.5 sm:!pr-3 [&_svg]:h-8 [&_svg]:w-8 sm:[&_svg]:h-10 sm:[&_svg]:w-10"
                       />
                     </motion.div>
 
-                    <motion.div
-                      initial={prefersReduced ? false : { scale: 0.6, rotate: -25, opacity: 0 }}
-                      whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
-                      viewport={{ once: true, amount: 0.4 }}
-                      transition={{ type: 'spring', stiffness: 300, damping: 18, delay: 0.25 }}
-                      className="flex items-center gap-2"
-                    >
-                      <ClayCoinAsset className="h-10 w-10 text-xs" />
-                      <span className="text-xs font-extrabold tabular-nums text-[var(--accent-primary)]">
+                    {/* Trajectory stage: dashed arc from Maya to Jordan + centered clay coin with motion lines */}
+                    <div className="relative flex min-w-0 flex-col items-center justify-center gap-1">
+                      <div className="relative flex w-full items-center justify-center py-1">
+                        {/* Trajectory arc pointing from Maya (left) toward Jordan (right) */}
+                        <svg
+                          className="pointer-events-none absolute inset-x-0 top-1/2 h-5 w-full -translate-y-1/2 overflow-visible"
+                          viewBox="0 0 120 20"
+                          preserveAspectRatio="none"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M 2 14 Q 60 2 114 13"
+                            stroke="var(--accent-primary)"
+                            strokeOpacity="0.45"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeDasharray="4 4"
+                          />
+                          <path
+                            d="M 110 9.5 L 116 13.5 L 109.5 16.5"
+                            stroke="var(--accent-primary)"
+                            strokeOpacity="0.6"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+
+                        {/* Centered gold coin + trailing claymorph motion lines */}
+                        <motion.div
+                          initial={prefersReduced ? false : { scale: 0.8, opacity: 0 }}
+                          whileInView={{ scale: 1, opacity: 1 }}
+                          viewport={{ once: true, amount: 0.4 }}
+                          transition={{ type: 'spring', stiffness: 300, damping: 20, delay: 0.25 }}
+                          className="relative z-10 flex items-center justify-center"
+                        >
+                          {/* Sculpted clay-style speed lines trailing behind the coin */}
+                          <svg
+                            className="-mr-1.5 h-6 w-7 shrink-0 sm:h-7 sm:w-9"
+                            viewBox="0 0 36 28"
+                            fill="none"
+                            style={{ filter: 'drop-shadow(0 2px 3px rgba(180, 110, 20, 0.22))' }}
+                            aria-hidden="true"
+                          >
+                            <defs>
+                              <linearGradient id="coin-motion-trail" x1="0" y1="0" x2="36" y2="0" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stopColor="#FCD34D" stopOpacity="0.15" />
+                                <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.95" />
+                              </linearGradient>
+                            </defs>
+                            <rect x="6" y="4" width="24" height="3.5" rx="1.75" fill="url(#coin-motion-trail)" />
+                            <rect x="1" y="12.25" width="31" height="4" rx="2" fill="url(#coin-motion-trail)" />
+                            <rect x="9" y="21" width="21" height="3.5" rx="1.75" fill="url(#coin-motion-trail)" />
+                          </svg>
+
+                          <div className="rotate-6">
+                            <ClayCoinAsset className="h-8 w-8 text-xs sm:h-10 sm:w-10 sm:text-sm" />
+                          </div>
+                        </motion.div>
+                      </div>
+
+                      <span className="text-[11px] font-extrabold tabular-nums text-[var(--accent-primary)] sm:text-xs">
                         +$45.00
                       </span>
-                    </motion.div>
+                    </div>
 
                     <motion.div
                       initial={prefersReduced ? false : { x: 14, opacity: 0 }}
                       whileInView={{ x: 0, opacity: 1 }}
                       viewport={{ once: true, amount: 0.4 }}
                       transition={{ type: 'spring', stiffness: 280, damping: 22, delay: 0.2 }}
+                      className="min-w-0"
                     >
                       <ClayPersonBadge
                         name="Jordan"
                         bgStart="#CCFBF1"
                         bgEnd="#14948A"
                         shirtColor="#E06D53"
-                        className="!py-1.5 !pl-1.5 !pr-3"
+                        className="!gap-1.5 !py-1 !pl-1 !pr-2.5 sm:!gap-2.5 sm:!py-1.5 sm:!pl-1.5 sm:!pr-3 [&_svg]:h-8 [&_svg]:w-8 sm:[&_svg]:h-10 sm:[&_svg]:w-10"
                       />
                     </motion.div>
                   </div>
@@ -175,10 +232,10 @@ export function FeaturesBentoSection() {
 
                 {feature.id === 'vaults' && (
                   <div
-                    className="clay-inset mt-6 flex items-center justify-between gap-3 overflow-hidden px-4 py-2"
+                    className="clay-inset mt-6 flex items-center justify-between gap-2 overflow-hidden px-3 py-2 sm:gap-3 sm:px-4"
                     style={{ background: 'linear-gradient(135deg, #FEF6E7 0%, #FDE6C4 100%)' }}
                   >
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-amber)]">
                         Goal Vault
                       </p>
@@ -194,7 +251,7 @@ export function FeaturesBentoSection() {
                       whileInView={{ y: 0, scale: 1, opacity: 1 }}
                       viewport={{ once: true, amount: 0.4 }}
                       transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.15 }}
-                      className="w-28 shrink-0 sm:w-32"
+                      className="w-24 shrink-0 sm:w-32"
                     >
                       <img
                         src="/assets/pitaca-clay-vault.png"
@@ -209,7 +266,7 @@ export function FeaturesBentoSection() {
                 )}
 
                 {feature.id === 'cards' && (
-                  <div className="clay-inset mt-6 flex items-center justify-between gap-4 overflow-hidden p-4">
+                  <div className="clay-inset mt-6 flex flex-wrap items-center justify-between gap-3 overflow-hidden p-3.5 sm:p-4">
                     <div className="flex items-center gap-3">
                       <motion.div
                         initial={prefersReduced ? false : { y: 18, rotate: -10, opacity: 0 }}
@@ -247,7 +304,7 @@ export function FeaturesBentoSection() {
             return (
               <motion.div
                 key={feature.title}
-                className={`relative ${feature.span}`}
+                className={`relative min-w-0 ${feature.span}`}
                 initial={prefersReduced ? false : { opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 whileHover={prefersReduced || !isVaults ? undefined : { y: -4 }}
