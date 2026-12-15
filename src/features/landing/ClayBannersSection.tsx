@@ -30,7 +30,7 @@ export function ClayBannersSection({ onOpenDialog }: ClayBannersSectionProps) {
     >
       <div className="mx-auto max-w-6xl space-y-6">
         {/* Main Sculpted Clay Character Banner */}
-        <ClayCard elevated className="relative overflow-hidden p-8 sm:p-12">
+        <ClayCard elevated className="relative overflow-hidden p-5 sm:p-10 lg:p-12">
           <div
             className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full opacity-45 blur-3xl"
             style={{ background: 'radial-gradient(circle, #FDE6C4 0%, transparent 70%)' }}
@@ -38,8 +38,8 @@ export function ClayBannersSection({ onOpenDialog }: ClayBannersSectionProps) {
           />
 
           <div className="relative grid items-center gap-10 lg:grid-cols-12">
-            {/* Copy & Stats */}
-            <div className="lg:col-span-6">
+            {/* Copy & Stats — min-w-0 prevents grid track blowout on narrow screens */}
+            <div className="min-w-0 lg:col-span-6">
               <p className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-[var(--accent-primary)]">
                 <Users className="h-4 w-4" aria-hidden="true" />
                 Made for Everyday People
@@ -75,9 +75,9 @@ export function ClayBannersSection({ onOpenDialog }: ClayBannersSectionProps) {
               </div>
             </div>
 
-            {/* 3D Clay Characters Trio */}
-            <div className="lg:col-span-6">
-              <div className="clay-inset relative flex items-end justify-center gap-2 px-4 pt-8 pb-4 sm:gap-5">
+            {/* 3D Clay Characters Trio — allow wrapping and fluid sizing so the box never overflows mobile viewports */}
+            <div className="min-w-0 lg:col-span-6">
+              <div className="clay-inset relative flex flex-wrap items-end justify-center gap-3 px-3 pt-6 pb-4 sm:flex-nowrap sm:gap-5 sm:px-4 sm:pt-8">
                 <motion.div
                   initial={prefersReduced ? false : { y: 24, opacity: 0 }}
                   whileInView={{ y: 0, opacity: 1 }}
@@ -86,8 +86,8 @@ export function ClayBannersSection({ onOpenDialog }: ClayBannersSectionProps) {
                   transition={{ type: 'spring', stiffness: 280, damping: 20 }}
                   className="flex flex-col items-center"
                 >
-                  <ClayCharacterSender className="h-28 w-28 sm:h-36 sm:w-36" />
-                  <span className="clay-pill mt-1 px-3 py-1 text-[11px] font-bold" style={{ color: 'var(--text-primary)' }}>
+                  <ClayCharacterSender className="h-20 w-20 sm:h-36 sm:w-36" />
+                  <span className="clay-pill mt-1 px-2.5 py-1 text-center text-[11px] font-bold sm:px-3" style={{ color: 'var(--text-primary)' }}>
                     P2P Senders
                   </span>
                 </motion.div>
@@ -100,8 +100,8 @@ export function ClayBannersSection({ onOpenDialog }: ClayBannersSectionProps) {
                   transition={{ type: 'spring', stiffness: 280, damping: 20, delay: 0.08 }}
                   className="flex flex-col items-center"
                 >
-                  <ClayCharacterSaver className="h-32 w-32 sm:h-40 sm:w-40" />
-                  <span className="clay-pill mt-1 px-3 py-1 text-[11px] font-bold text-[var(--accent-primary)]">
+                  <ClayCharacterSaver className="h-24 w-24 sm:h-40 sm:w-40" />
+                  <span className="clay-pill mt-1 px-2.5 py-1 text-center text-[11px] font-bold text-[var(--accent-primary)] sm:px-3">
                     Goal Savers
                   </span>
                 </motion.div>
@@ -114,8 +114,8 @@ export function ClayBannersSection({ onOpenDialog }: ClayBannersSectionProps) {
                   transition={{ type: 'spring', stiffness: 280, damping: 20, delay: 0.16 }}
                   className="flex flex-col items-center"
                 >
-                  <ClayCharacterTraveler className="h-28 w-28 sm:h-36 sm:w-36" />
-                  <span className="clay-pill mt-1 px-3 py-1 text-[11px] font-bold text-[var(--accent-coral)]">
+                  <ClayCharacterTraveler className="h-20 w-20 sm:h-36 sm:w-36" />
+                  <span className="clay-pill mt-1 px-2.5 py-1 text-center text-[11px] font-bold text-[var(--accent-coral)] sm:px-3">
                     Global Spenders
                   </span>
                 </motion.div>
